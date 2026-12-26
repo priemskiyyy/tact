@@ -1,0 +1,66 @@
+src/contracts/tact.contracts.ts
+  -- There is no such moment.
+    TS2345 Argument of type '"svaed"' is not assignable to parameter of type '"opened" | "saved"'.
+  -- The rating cannot stand behind a button.
+    TS2345 Argument of type '"rating"' is not assignable to parameter of type '"news" | "premium" | "update"'.
+  -- There is no such ask.
+    TS2345 Argument of type '"premuim"' is not assignable to parameter of type '"news" | "premium" | "rating" | "update"'.
+  -- There is no such answer.
+    TS2345 Argument of type '"maybe"' is not assignable to parameter of type 'Answer'.
+  -- A quiet for a time ends by itself, and nothing comes back.
+    TS2349 This expression is not callable.
+      Type 'void' has no call signatures.
+  -- That is no time.
+    TS2345 Argument of type '"one day"' is not assignable to parameter of type '`${number}ms` | `${number}s` | `${number}m` | `${number}h` | `${number}d`'.
+  -- This one is about nothing.
+    TS2339 Property 'about' does not exist on type '{ name: "premium"; answer: (said: Answer) => void; }'.
+  -- It waits for a moment that does not exist.
+    TS2561 Object literal may only specify known properties, but 'svaed' does not exist in type '{ saved?: Often; }'. Did you mean to write 'saved'?
+  -- `times` means nothing without `every`.
+    TS2322 Type '{ times: number; }' is not assignable to type 'Ask<"saved">'.
+      Property 'every' is missing in type '{ times: number; }' but required in type '{ every: `${number}ms` | `${number}s` | `${number}m` | `${number}h` | `${number}d`; times?: number; }'.
+  -- What is always true cannot be urgent.
+    TS2322 Type '{ isUrgent: true; }' is not assignable to type 'Ask<"saved">'.
+      Property 'about' is missing in type '{ isUrgent: true; }' but required in type '{ when?: never; about: () => About | null; isUrgent?: boolean; }'.
+  -- "7 days" is no span. It is written "7d".
+    TS2322 Type '"7 days"' is not assignable to type '`${number}ms` | `${number}s` | `${number}m` | `${number}h` | `${number}d`'.
+  -- Days are counted, and weeks are not.
+    TS2322 Type '"3 weeks"' is not assignable to type 'Often | undefined'.
+  -- There is no such word.
+    TS2561 Object literal may only specify known properties, but 'evry' does not exist in type 'Ask<"saved">'. Did you mean to write 'every'?
+  -- `when` says yes or no.
+    TS2322 Type '() => string' is not assignable to type '() => boolean | Promise<boolean>'.
+      Type 'string' is not assignable to type 'boolean | Promise<boolean>'.
+  -- Nobody can be asked about an object, because it is never the same.
+    TS2322 Type '() => { version: string; }' is not assignable to type '(() => About | null) | (() => About | null)'.
+      Type '{ version: string; }' is not assignable to type 'About | null'.
+  -- Without a storage everything is forgotten, and everybody is asked again.
+    TS2345 Argument of type '{ moments: "saved"[]; asks: {}; }' is not assignable to parameter of type 'Options<"saved", {}>'.
+      Property 'storage' is missing in type '{ moments: "saved"[]; asks: {}; }' but required in type 'Options<"saved", {}>'.
+  -- Whether it is hidden changes, so it is asked each time.
+    TS2322 Type 'boolean' is not assignable to type '() => boolean'.
+  -- The news are forgotten.
+    TS2349 This expression is not callable.
+      Type 'NonExhaustiveError<{ name: "news"; answer: (said: Answer) => void; } & { about: number; }>' has no call signatures.
+src/contracts/testing.contracts.ts
+  -- There is no such moment.
+    TS2345 Argument of type '"svaed"' is not assignable to parameter of type '"opened" | "saved"'.
+  -- That is no time.
+    TS2345 Argument of type '"a week"' is not assignable to parameter of type '`${number}ms` | `${number}s` | `${number}m` | `${number}h` | `${number}d`'.
+  -- There is no such answer.
+    TS2322 Type '"maybe"' is not assignable to type 'Says | ((name: "premium" | "update", day: number) => Says)'.
+  -- The update has no `when`, so a test would check other rules than yours.
+    TS2353 Object literal may only specify known properties, and 'update' does not exist in type '{ readonly premium?: (day: number) => boolean; }'.
+  -- The app would never get a number here.
+    TS2322 Type '() => number' is not assignable to type '(day: number) => string | null'.
+      Type 'number' is not assignable to type 'string'.
+  -- There is no such limit.
+    TS2353 Object literal may only specify known properties, and 'month' does not exist in type 'Limits'.
+  -- There is no such ask.
+    TS2339 Property 'survey' does not exist on type '{ update: { reach: number; most: number; firstDay: number | null; }; ... number; most: number; firstDay: number | null; }; rating: { reach: number; most: number; firstDay: number | null; }; }'.
+  -- Nobody knows how often they save something.
+    TS2741 Property 'saved' is missing in type '{ opened: number; }' but required in type '{ opened: number; saved: number; }'.
+  -- The rating makes sense for everybody, because it has no `when`.
+    TS2353 Object literal may only specify known properties, and 'rating' does not exist in type '{ readonly update?: number; readonly premium?: number; }'.
+  -- There is no such answer.
+    TS2353 Object literal may only specify known properties, and 'maybe' does not exist in type '{ yes?: number; later?: number; no?: number; leaves?: number; }'.
