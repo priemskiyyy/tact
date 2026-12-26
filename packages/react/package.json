@@ -1,0 +1,65 @@
+{
+  "name": "@priemskiyyy/tact-react",
+  "version": "0.1.0",
+  "description": "React hooks for Tact, on the web and on phones: what to draw now, and when to be quiet.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/tact.git",
+    "directory": "packages/react"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/tact/issues"
+  },
+  "homepage": "https://github.com/priemskiyyy/tact",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "react-native": "./dist/native/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "react-native": "./dist/native/index.js",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/tact": ">=0.1.0 <0.2",
+    "react": ">=19.2.0 <20",
+    "react-native": ">=0.83"
+  },
+  "peerDependenciesMeta": {
+    "react-native": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@priemskiyyy/tact": "workspace:*",
+    "react": "19.3.0",
+    "react-native": "0.88.2"
+  },
+  "keywords": [
+    "popup",
+    "dialog",
+    "prompt",
+    "react",
+    "react-native",
+    "hooks",
+    "typescript",
+    "tact"
+  ]
+}
