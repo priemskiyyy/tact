@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2019", "ES2022.Object"],
+    "types": []
+  },
+  "include": ["src/index.ts", "src/testing.ts"]
+}

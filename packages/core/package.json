@@ -1,0 +1,57 @@
+{
+  "name": "@priemskiyyy/tact",
+  "version": "0.1.0",
+  "description": "Decides which popup may interrupt somebody now, or none. One at a time, after a good moment, and never again after a no.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/tact.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/tact/issues"
+  },
+  "homepage": "https://github.com/priemskiyyy/tact",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./testing": {
+      "types": "./dist/testing.d.ts",
+      "import": "./dist/testing.js",
+      "default": "./dist/testing.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit && tsc --noEmit -p tsconfig.bare.json && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
+  },
+  "keywords": [
+    "popup",
+    "dialog",
+    "prompt",
+    "rating",
+    "in-app-review",
+    "paywall",
+    "react-native",
+    "expo",
+    "typescript",
+    "tact",
+    "tanstack-intent"
+  ]
+}
