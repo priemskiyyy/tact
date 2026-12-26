@@ -1,0 +1,9 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "noUncheckedSideEffectImports": false
+  },
+  "include": [".vitepress/**/*.ts"],
+  "exclude": [".vitepress/dist", ".vitepress/cache", "node_modules"]
+}
