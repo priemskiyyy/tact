@@ -1,0 +1,16 @@
+name: Feature request
+description: Something that Tact does not cover.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to build?
+      description: The screen or the moment, and where Tact falls short.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How could it look?
+      description: A few lines of code help.
