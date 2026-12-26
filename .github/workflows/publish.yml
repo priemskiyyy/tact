@@ -1,0 +1,99 @@
+name: publish
+
+# Only a release on GitHub publishes. RELEASING.md has the steps, and what has to be set up before.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+env:
+  TZ: UTC
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    uses: ./.github/workflows/check.yml
+
+  # Beside `check`, as nothing that comes from somebody else should run where the tarball is made.
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      package: ${{ steps.verify.outputs.package }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      # A release is cut from main, never from a branch that was not merged.
+      - name: Check that the tagged commit is on main
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+
+      - name: Check the tag, the versions and the changelog
+        id: verify
+        run: node scripts/verify-release.mjs
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_PRERELEASE: ${{ github.event.release.prerelease }}
+
+      - name: Pack every package, install it and use it
+        run: pnpm test:package
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release
+          path: .artifacts/release/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    needs: [check, pack]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Waits until somebody says yes, and npm trusts only this one.
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      # An older one would look for a token, and there is none on purpose.
+      - name: Get an npm that knows trusted publishing
+        run: npm install --global npm@11.20.0
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: release
+          path: release
+
+      # Or nobody could install it.
+      - name: Check that the core that it asks for is there
+        working-directory: release/${{ needs.pack.outputs.package }}
+        run: |
+          range=$(tar -xzOf ./*.tgz package/package.json | node -p "JSON.parse(require('fs').readFileSync(0, 'utf8')).peerDependencies?.['@priemskiyyy/tact'] ?? ''")
+          if [ -n "$range" ] && [ -z "$(npm view "@priemskiyyy/tact@$range" version)" ]; then
+            echo "@priemskiyyy/tact@$range is not published yet. Publish the core first."
+            exit 1
+          fi
+
+      - name: Publish the tarball that was checked
+        working-directory: release/${{ needs.pack.outputs.package }}
+        env:
+          NPM_TAG: ${{ github.event.release.prerelease && 'next' || 'latest' }}
+        run: |
+          sha256sum --check SHA256SUMS
+          npm publish ./*.tgz --access public --provenance --tag "$NPM_TAG"
