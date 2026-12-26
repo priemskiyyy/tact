@@ -1,0 +1,17 @@
+src/contracts/hooks.contracts.tsx
+  -- The survey is about nothing.
+    TS2339 Property 'about' does not exist on type '{ name: "survey"; answer: (said: Answer) => void; }'.
+  -- Nobody draws premium.
+    TS2349 This expression is not callable.
+      Type 'NonExhaustiveError<{ name: "premium"; answer: (said: Answer) => void; }>' has no call signatures.
+  -- There is no such moment.
+    TS2345 Argument of type '"svaed"' is not assignable to parameter of type '"opened" | "saved"'.
+  -- The system shows it, and no button may.
+    TS2345 Argument of type '"rating"' is not assignable to parameter of type '"premium" | "survey" | "update"'.
+  -- There is no such answer.
+    TS2345 Argument of type '"maybe"' is not assignable to parameter of type 'Answer'.
+  -- `null` is not quiet, and nothing is no reason.
+    TS2554 Expected 1 arguments, but got 0.
+  -- It is not the Tact that the app registered.
+    TS2322 Type 'Tact<"opened", { readonly survey: {}; }>' is not assignable to type 'Tact<"opened" | "saved", { readonly ... nly saved: 99; }; }; readonly rating: { readonly after: { readonly opened: 99; }; readonly run: () => undefined; }; }>'.
+      Type '{ readonly survey: {}; }' is missing the following properties from type '{ readonly update: { readonly a ... adonly rating: { readonly after: { readonly opened: 99; }; readonly run: () => undefined; }; }': update, premium, rating
