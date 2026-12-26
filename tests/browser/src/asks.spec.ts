@@ -13,11 +13,16 @@ test("a good moment, a pause, and then one dialog that counts once", async ({
 }) => {
   const { page, press, dialogs, save, saved } = await visit();
 
+  // The pause of the shop has 30 ms. Time stands still, or a slow machine would look too late.
+  await page.clock.install();
+  await page.clock.pauseAt(Date.now() + 1_000);
   await press("Save");
+  await page.clock.runFor(29);
   expect(await dialogs()).toEqual([]);
 
-  await page.waitForTimeout(120);
-  expect(await dialogs()).toEqual(["News"]);
+  await page.clock.runFor(1);
+  await expect.poll(dialogs).toEqual(["News"]);
+  await page.clock.resume();
   expect(await saved()).toMatchObject({ asks: { news: { times: 1 } } });
 
   await save();
