@@ -1,0 +1,83 @@
+name: check
+
+on:
+  workflow_call:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches:
+      - "main"
+
+permissions:
+  contents: read
+
+env:
+  TZ: UTC
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: check (node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    # The planted bugs take most of it, on the two processors of a small runner.
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # A planted bug is noticed on both versions or on none.
+          - node: "22.18.0"
+            options: "--without test:mutation"
+          - node: "24"
+            options: ""
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+        with:
+          node-version: ${{ matrix.node }}
+
+      # The same command as on every machine, so that a green check here and there mean the same.
+      - name: All checks
+        run: pnpm check ${{ matrix.options }}
+
+  browser:
+    name: ${{ matrix.browser }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+
+      - name: Install the browser
+        run: pnpm exec playwright install --with-deps ${{ matrix.browser }}
+
+      # The page runs what the packages ship.
+      - name: Build
+        run: pnpm build
+
+      - name: A page in it
+        run: pnpm test:browser --project ${{ matrix.browser }}
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-results-${{ matrix.browser }}
+          path: .artifacts/browser-results
+          # The folder begins with a dot.
+          include-hidden-files: true
+          retention-days: 7
