@@ -1,0 +1,15 @@
+node_modules/
+.idea/
+.DS_Store
+.env
+.env.*
+!.env.example
+dist/
+*.tgz
+!vendor/*.tgz
+.artifacts/
+docs/.vitepress/cache/
+.expo/
+expo-env.d.ts
+examples/*/android/
+examples/*/ios/
