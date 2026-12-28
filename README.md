@@ -2,7 +2,7 @@
 
 **Decides which popup may interrupt somebody now, or none.** For React, React Native and anything else that draws. It draws nothing itself.
 
-> Not published yet. Every sample on this page is compiled, and its test runs. Tact itself ran in Node, in Chrome, Firefox and WebKit, the engine of Safari, and on Android in an emulator. **Nobody has seen it on a real phone or on iOS.** [What was checked, and what was not](docs/verification.md).
+> Every sample on this page is compiled, and its test runs. Tact itself ran in Node, in Chrome, Firefox and WebKit, the engine of Safari, and on Android in an emulator. **Nobody has seen it on a real phone or on iOS.** [What was checked, and what was not](docs/verification.md).
 
 An app has an update to announce, wants to send notifications, sells something and would like a rating. Each of these popups is fine alone. Together they open on top of each other, on the first day, in the middle of a call, and again after somebody said no. Tact has one list for all of them, and picks one or none.
 

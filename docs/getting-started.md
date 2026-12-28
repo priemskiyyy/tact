@@ -5,8 +5,6 @@ description: "Write down what may be asked, draw it in one place, and say when s
 
 # Getting started
 
-> Not published yet. This is how it will be.
-
 ```sh
 pnpm add @priemskiyyy/tact @priemskiyyy/tact-react
 ```

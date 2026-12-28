@@ -2,7 +2,7 @@
 
 The core of [Tact](https://github.com/priemskiyyy/tact): decides which popup may interrupt somebody now, or none. It depends on nothing and draws nothing.
 
-> Not published yet, and not seen on a real phone or on iOS. [What was checked](https://github.com/priemskiyyy/tact/blob/main/docs/verification.md).
+> Not seen on a real phone or on iOS. [What was checked](https://github.com/priemskiyyy/tact/blob/main/docs/verification.md).
 
 ```ts
 import { Tact } from "@priemskiyyy/tact";

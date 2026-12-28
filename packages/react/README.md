@@ -2,7 +2,7 @@
 
 The provider and the hooks of [Tact](https://github.com/priemskiyyy/tact), for React on the web and React Native.
 
-> Not published yet, and not seen on a real phone or on iOS. [What was checked](https://github.com/priemskiyyy/tact/blob/main/docs/verification.md).
+> Not seen on a real phone or on iOS. [What was checked](https://github.com/priemskiyyy/tact/blob/main/docs/verification.md).
 
 ```tsx
 import { Tact } from "@priemskiyyy/tact";

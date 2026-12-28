@@ -1,6 +1,6 @@
 # Changelog
 
-## @priemskiyyy/tact 0.1.0 - Unreleased
+## @priemskiyyy/tact 0.1.0 - 2026-12-28
 
 The first version.
 
@@ -10,7 +10,7 @@ The first version.
 - `/testing`: `createTestTact` with a month in a moment, `attack` with five people, a year, and how often you release, `stress` with a crowd, and `attackStorage` for a storage of your own.
 - A skill for coding agents, `add-a-popup`.
 
-## @priemskiyyy/tact-react 0.1.0 - Unreleased
+## @priemskiyyy/tact-react 0.1.0 - 2026-12-28
 
 The first version.
 
