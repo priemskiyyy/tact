@@ -1,5 +1,5 @@
 import type { Clock } from "src/types/Clock";
-import type { Duration } from "src/types/Duration";
+import type { Duration } from "@priemskiyyy/noon";
 import type { Storage } from "src/types/Storage";
 import type { TactEvent } from "src/types/TactEvent";
 

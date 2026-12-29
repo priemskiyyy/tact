@@ -1,7 +1,7 @@
+import type { Duration } from "@priemskiyyy/noon";
 import { readPause } from "src/rules/readPause";
 import { Tact } from "src/Tact";
 import { createTestStorage } from "src/testing/createTestStorage";
-import type { Duration } from "src/types/Duration";
 import { expect, test } from "vitest";
 
 const pauseFor = (pause: Duration) => () =>

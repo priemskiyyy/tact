@@ -310,8 +310,8 @@ export const mutants = [
   {
     name: "a time that is none",
     file: READ_SPAN,
-    before: "(\\d+(?:\\.\\d+)?)([a-z]+)$/",
-    after: "(\\d+(?:\\.\\d+)?)([a-z])/",
+    before: "length: ms(text)",
+    after: "length: parseFloat(text)",
   },
 
   // ---- One at a time, and only at a good moment.

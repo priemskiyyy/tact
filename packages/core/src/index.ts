@@ -7,7 +7,7 @@ export type { Asks } from "src/types/Asks";
 export type { Clock } from "src/types/Clock";
 export type { Current } from "src/types/Current";
 export type { Drawn } from "src/types/Drawn";
-export type { Duration } from "src/types/Duration";
+export type { Duration } from "@priemskiyyy/noon";
 export type { Often } from "src/types/Often";
 export type { Options } from "src/types/Options";
 export type { Storage } from "src/types/Storage";

@@ -1,5 +1,5 @@
 import type { About } from "src/types/About";
-import type { Duration } from "src/types/Duration";
+import type { Duration } from "@priemskiyyy/noon";
 import type { Often } from "src/types/Often";
 
 type Repeats =

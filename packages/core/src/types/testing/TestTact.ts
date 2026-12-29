@@ -2,7 +2,7 @@ import type { Tact } from "src/Tact";
 import type { Asks } from "src/types/Asks";
 import type { Current } from "src/types/Current";
 import type { Drawn } from "src/types/Drawn";
-import type { Duration } from "src/types/Duration";
+import type { Duration } from "@priemskiyyy/noon";
 import type { Storage } from "src/types/Storage";
 import type { TactEvent } from "src/types/TactEvent";
 import type { Life } from "src/types/testing/Life";

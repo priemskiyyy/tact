@@ -5,7 +5,7 @@ import { createTestTact } from "src/testing/createTestTact";
 import { PEOPLE } from "src/testing/people";
 import type { Ask } from "src/types/Ask";
 import type { Asks } from "src/types/Asks";
-import type { Duration } from "src/types/Duration";
+import type { Duration } from "@priemskiyyy/noon";
 import type { Seen } from "src/types/testing/Seen";
 
 type Limits = {
