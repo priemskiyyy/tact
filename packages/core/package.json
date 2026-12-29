@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/tact",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Decides which popup may interrupt somebody now, or none. One at a time, after a good moment, and never again after a no.",
   "type": "module",
   "license": "MIT",

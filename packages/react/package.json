@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/tact-react",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "React hooks for Tact, on the web and on phones: what to draw now, and when to be quiet.",
   "type": "module",
   "license": "MIT",
@@ -38,7 +38,7 @@
     "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
   },
   "peerDependencies": {
-    "@priemskiyyy/tact": ">=0.1.0 <0.2",
+    "@priemskiyyy/tact": ">=0.2.0 <0.3",
     "react": ">=19.2.0 <20",
     "react-native": ">=0.83"
   },
