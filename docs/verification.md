@@ -5,7 +5,7 @@ description: "What each check of Tact proves, what it does not, and the list for
 
 # What was checked
 
-Tact runs in Node, in three browsers, on Android in an emulator, and beside the real libraries that it is made for. **Nobody has used it on a real phone or on iOS.**
+Tact runs in Node, in three browsers, on Android in an emulator, and beside the real libraries that it is made for. It was seen on two real phones, a Samsung Galaxy A14 and an iPhone 12 Pro. **Nobody has locked a real phone in the pause or changed its clock, and nobody has seen another iOS than 18.3.**
 
 ## Two versions of the rules
 
@@ -56,30 +56,30 @@ Hidden tabs were real ones, with another tab in front. All three did the same: n
 
 ## Which phones
 
-A program tapped through [the app for this](https://github.com/priemskiyyy/tact/tree/main/examples/expo), a release build, and compared the record with what was on the screen.
+A program tapped through [the app for this](https://github.com/priemskiyyy/tact/tree/main/examples/expo), a release build, and compared the record with what was on the screen. On the two real phones it did the same on 2026-12-29, and the card of the store was looked at on 2026-12-28. There the app had its record readable for the program and other keys in the storages, and on the iPhone another bundle identifier, because of the signing.
 
-| Step                                                     | Android 12, emulator                                                   | Android 16, emulator                | An iPhone |
-| -------------------------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------- | --------- |
-| A button opens premium while another sheet is open       | It comes 2 ms after the other one closed                               | The same                            |           |
-| Back                                                     | `later`                                                                | `later`                             |           |
-| Locked in the pause, and unlocked after a minute         | Nothing opens, and the next good moment does                           | The same, with a pause of 8 seconds |           |
-| Away in the pause, and back after seconds                | It comes about a second after they are back, with a pause of 8 seconds | The same                            |           |
-| Killed with a sheet open                                 | Counted, and asked again a minute later, over both storages            | The same, over MMKV                 |           |
-| Turned, dark, and with larger text while a sheet is open | It stays, and counts once                                              | The same                            |           |
-| A clock that is a year ahead for a while                 | Leaves no trace                                                        | The same                            |           |
-| The card of the store                                    | No store there, so it never came                                       | The same                            |           |
+| Step                                                     | Android 12, emulator                                                   | Android 16, emulator                | Samsung Galaxy A14, Android 15                                                           | iPhone 12 Pro, iOS 18.3                                      |
+| -------------------------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| A button opens premium while another sheet is open       | It comes 2 ms after the other one closed                               | The same                            | It comes 1 ms after the other one closed, and is on the screen                           | It comes in the same millisecond, and is on the screen       |
+| Back, or a swipe down on an iPhone                       | `later`                                                                | `later`                             | `later`                                                                                  | `later`                                                      |
+| Locked in the pause, and unlocked after a minute         | Nothing opens, and the next good moment does                           | The same, with a pause of 8 seconds | Not done                                                                                 | Not done                                                     |
+| Away in the pause, and back after seconds                | It comes about a second after they are back, with a pause of 8 seconds | The same                            | Not done                                                                                 | Not done                                                     |
+| Killed with a sheet open                                 | Counted, and asked again a minute later, over both storages            | The same, over MMKV                 | Counted, and not asked again within the minute                                           | The same                                                     |
+| Ended and opened again, over both storages               |                                                                        |                                     | `Why?` says the same as before for all three                                             | The same                                                     |
+| Turned, dark, and with larger text while a sheet is open | It stays, and counts once                                              | The same                            | Not done                                                                                 | Not done                                                     |
+| A clock that is a year ahead for a while                 | Leaves no trace                                                        | The same                            | Not done                                                                                 | Not done                                                     |
+| The card of the store                                    | No store there, so it never came                                       | The same                            | The record says `shown`, and **there is no card**: the app did not come from Google Play | It came, in a build from Xcode, and no other popup was on it |
 
-That was on 2026-12-26. An emulator has Android's own system, and the maker of a phone may have changed it. This one was slow: it told the app seconds later that the phone is locked. So with the usual pause of one second a sheet still opened on the dark screen, and somebody who unlocks the phone finds it there.
+The emulators ran on 2026-12-26. One of them was slow: it told the app seconds later that the phone is locked. So with the usual pause of one second a sheet still opened on the dark screen, and somebody who unlocks the phone finds it there.
 
 ## The list for real phones
 
-[An app for this](https://github.com/priemskiyyy/tact/tree/main/examples/expo) waits for seconds instead of days, runs over AsyncStorage and over MMKV, and writes down everything. [Its README](https://github.com/priemskiyyy/tact/blob/main/examples/expo/README.md#what-only-a-phone-shows) says what to do on an iPhone and on an Android phone. Go through the list before the first release. Write down the date, the device, the version and what was seen, also when it was as expected.
+[An app for this](https://github.com/priemskiyyy/tact/tree/main/examples/expo) waits for seconds instead of days, runs over AsyncStorage and over MMKV, and writes down everything. [Its README](https://github.com/priemskiyyy/tact/blob/main/examples/expo/README.md#what-only-a-phone-shows) says what to do on an iPhone and on an Android phone. Write down the date, the device, the version and what was seen, also when it was as expected.
 
 What we would like to know most:
 
-1. **Does a sheet open while another one closes, on an iPhone?** Somebody presses a button, and the popup that was open has to go first. iOS sometimes refuses that. The record would then say `shown`, and nobody saw it. Android opens it.
-2. **Does the card for a rating come at all?** It says nothing back, so only somebody who looks can tell.
-3. **What does an iPhone do with the pause while it is locked?** The timers of React Native run on there for some seconds, so Tact asks whether the app is in front. Whatever takes more than eleven seconds after the pause does not come any more. That number is a guess. It is also as long as a good moment waits for the screen that draws.
+1. **What does an iPhone do with the pause while it is locked?** The timers of React Native run on there for some seconds, so Tact asks whether the app is in front. Whatever takes more than eleven seconds after the pause does not come any more. That number is a guess. It is also as long as a good moment waits for the screen that draws.
+2. **Does another iOS open a sheet while another one closes?** 18.3 does. If one refuses, the record says `shown`, and nobody saw it.
 
 ## What we know, and leave
 
@@ -89,6 +89,7 @@ What we would like to know most:
 - **Deleting an account while the storage hangs** can take 30 seconds. Each of three things that have to go gets its own ten seconds, because that data must not stay.
 - **A phone that kills the app during the very first sign-in** can leave what the guest did in two places, for the length of one write. If somebody else signs in next, they get it, too. If the same person comes back, everything is as it should be.
 - **A storage that never answers** keeps everybody from being asked, also about what is urgent. They may have said no, and nobody can know.
+- **`shown` of a rating means that the store was asked.** It says nothing back. In an app that did not come from Google Play the record says `shown`, and no card is there.
 - **Tact does not know when the card of a store closes.** For ten seconds nothing else comes, not even what is urgent. After that the `gap` keeps the next one away, but not one that is urgent.
 - **`attack` does not know how often you release**, unless [you say so](./testing.md#five-people-and-a-year). An urgent update is asked anew for each version.
 - **Two windows that somebody sees both, and a good moment in both within the same two milliseconds.** Both ask, and one count is lost, because a browser takes a moment to tell one window what the other one wrote. Tried in Chrome, 20 times each: 0 ms apart both asked 20 times, 1 ms apart 8 times, 2 ms apart twice, and from 5 ms on never. A tab in the background asks nobody.
