@@ -41,7 +41,7 @@ The same simple rules are the referee of [`stress`](./testing.md#a-crowd), so yo
 | The packages, installed from their files | `pnpm test:package`    | They install, compile on TypeScript 6 and 7, run in Node, render on a server, and are as small as they say                                                                 | A phone                                         |
 | This documentation                       | `pnpm verify:snippets` | Every sample compiles, and every sample that is a test passes                                                                                                              | That the sentences around them are true         |
 
-The core has 6.7 KB, minified and compressed, and React adds 0.5 KB.
+The core has 6.8 KB, minified and compressed, and React adds 0.5 KB.
 
 ## Which browsers
 

@@ -26,7 +26,7 @@ const consumer = mkdtempSync(path.join(tmpdir(), "tact-consumer-"));
 
 // Somebody reads these numbers before they install anything. Raise them on purpose, not by accident.
 const LARGEST = {
-  "@priemskiyyy/tact": 6_750,
+  "@priemskiyyy/tact": 6_850,
   "@priemskiyyy/tact-react": 480,
 };
 

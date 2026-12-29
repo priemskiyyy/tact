@@ -1,4 +1,4 @@
-import type { Duration } from "src/types/Duration";
+import type { Duration } from "@priemskiyyy/noon";
 import type { Span } from "src/types/internal/Span";
 import { readSpan } from "src/rules/readSpan";
 

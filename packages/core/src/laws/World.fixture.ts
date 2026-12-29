@@ -7,7 +7,7 @@ import { createTestStorage } from "src/testing/createTestStorage";
 import { isAllowed } from "src/testing/isAllowed";
 import type { Answer } from "src/types/Answer";
 import type { Ask } from "src/types/Ask";
-import type { Duration } from "src/types/Duration";
+import type { Duration } from "@priemskiyyy/noon";
 import type { Often } from "src/types/Often";
 import type { Storage } from "src/types/Storage";
 import type { Happening } from "src/types/testing/internal/Happening";

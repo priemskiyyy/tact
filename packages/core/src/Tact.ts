@@ -16,7 +16,7 @@ import type { Asks } from "src/types/Asks";
 import type { Clock } from "src/types/Clock";
 import type { Current } from "src/types/Current";
 import type { Drawn } from "src/types/Drawn";
-import type { Duration } from "src/types/Duration";
+import type { Duration } from "@priemskiyyy/noon";
 import type { Account } from "src/types/internal/Account";
 import type { Fact } from "src/types/internal/Fact";
 import type { Open } from "src/types/internal/Open";
