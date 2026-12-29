@@ -6,7 +6,7 @@
 
 An app has an update to announce, wants to send notifications, sells something and would like a rating. Each of these popups is fine alone. Together they open on top of each other, on the first day, in the middle of a call, and again after somebody said no. Tact has one list for all of them, and picks one or none.
 
-Once it is published:
+Install it:
 
 ```sh
 pnpm add @priemskiyyy/tact @priemskiyyy/tact-react
