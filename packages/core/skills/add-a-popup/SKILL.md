@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach that every popup is an ask in one list, how to write its rules, where to draw it, and how to test that nobody is annoyed."
   type: core
   library: "@priemskiyyy/tact"
-  library_version: "0.1.0"
+  library_version: "0.2.0"
 sources:
   - src/types/Ask.ts
   - src/types/Options.ts
