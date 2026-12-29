@@ -7,6 +7,7 @@ import { PATIENCE } from "src/internal/patience";
 import { createSaved } from "src/rules/createSaved";
 import { EARLIEST } from "src/rules/earliest";
 import { judge } from "src/rules/judge";
+import { readPause } from "src/rules/readPause";
 import { readRule } from "src/rules/readRule";
 import { readSpan } from "src/rules/readSpan";
 import type { Answer } from "src/types/Answer";
@@ -122,7 +123,7 @@ export class Tact<
     this.#pace = {
       gap: readSpan(gap),
       grace: readSpan(grace),
-      pause: readSpan(pause),
+      pause: readPause(pause),
     };
     this.#rules = Object.entries<Ask<Moment>>(asks).map(([name, ask]) =>
       readRule(name, ask, moments),

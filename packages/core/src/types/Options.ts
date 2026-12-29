@@ -25,7 +25,7 @@ export type Options<Moment extends string, All> = {
   gap?: Duration;
   /** So long somebody new is left alone. `"1d"` without it. */
   grace?: Duration;
-  /** So long it is calm after a good moment. `"1s"` without it. */
+  /** So long it is calm after a good moment, and at most 24 days. `"1s"` without it. */
   pause?: Duration;
   onEvent?: (event: TactEvent<keyof All & string>) => void;
   /** What went wrong. Tact itself never throws after it was made. */

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- A `pause` of 25 days or more is refused. No timer can wait that long, so it fired at once and the popup came in the middle of what somebody did. `gap`, `grace`, `every` and the time of `quiet` may be as long as before.
+
 ## @priemskiyyy/tact 0.1.0 - 2026-12-28
 
 The first version.

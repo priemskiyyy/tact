@@ -16,6 +16,7 @@ const READ_SAVED = `${CORE}/rules/readSaved.ts`;
 const READ_RULE = `${CORE}/rules/readRule.ts`;
 const READ_NEED = `${CORE}/rules/readNeed.ts`;
 const READ_SPAN = `${CORE}/rules/readSpan.ts`;
+const READ_PAUSE = `${CORE}/rules/readPause.ts`;
 const ATTACK = `${CORE}/testing/attack.ts`;
 const ANSWERS = `${CORE}/testing/replaceAnswers.ts`;
 const ATTACK_STORAGE = `${CORE}/testing/attackStorage.ts`;
@@ -1270,6 +1271,12 @@ export const mutants = [
     file: ATTACK,
     before: "ask.run !== undefined && often > RATINGS",
     after: "ask.run !== undefined && often > RATINGS + 100",
+  },
+  {
+    name: "a pause that is too long for a timer is none",
+    file: READ_PAUSE,
+    before: "const LONGEST = 2 ** 31 - 1;",
+    after: "const LONGEST = 2 ** 31;",
   },
   {
     name: "attack does not know how often you release",

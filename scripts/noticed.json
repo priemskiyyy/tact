@@ -220,5 +220,6 @@
   "a state that nobody knows yet counts as away": "packages/react/src/utils/isInBackground.native.test.ts > an app that is null is away: false",
   "an open popup is a new object each time": "packages/react/src/hooks/useAsk.test.tsx > what is open, and `null` again after the answer",
   "a screen that comes back stays hidden": "packages/react/src/hooks/useAsk.test.tsx > a screen that is hidden while it loads > uses nothing up",
-  "without a provider nothing is said": "packages/react/src/hooks/useTact.test.tsx > without a provider it says so"
+  "without a provider nothing is said": "packages/react/src/hooks/useTact.test.tsx > without a provider it says so",
+  "a pause that is too long for a timer is none": "packages/core/src/rules/readPause.test.ts > a pause that no timer can wait is refused: 2147483648ms"
 }
