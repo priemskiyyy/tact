@@ -28,8 +28,6 @@ const files = execFileSync(
     (file) =>
       file !== "" &&
       !GIVEN.test(file) &&
-      // Packed, and no text.
-      !file.endsWith(".tgz") &&
       // Deleted, and not committed yet.
       existsSync(path.join(workspace, file)),
   );

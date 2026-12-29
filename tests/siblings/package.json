@@ -9,10 +9,10 @@
     "@priemskiyyy/anchor": "0.1.1",
     "@priemskiyyy/beacon": "0.1.1",
     "@priemskiyyy/beacon-app-store": "0.1.1",
-    "@priemskiyyy/chime": "file:../../vendor/priemskiyyy-chime.tgz",
+    "@priemskiyyy/chime": "0.1.0",
     "@priemskiyyy/flare": "0.1.1",
-    "@priemskiyyy/iris": "file:../../vendor/priemskiyyy-iris.tgz",
-    "@priemskiyyy/perk": "file:../../vendor/priemskiyyy-perk.tgz",
+    "@priemskiyyy/iris": "0.1.0",
+    "@priemskiyyy/perk": "0.1.0",
     "@priemskiyyy/tact": "workspace:*",
     "@priemskiyyy/trace": "0.1.1"
   }
