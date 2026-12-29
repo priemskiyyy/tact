@@ -6,7 +6,6 @@ node_modules/
 !.env.example
 dist/
 *.tgz
-!vendor/*.tgz
 .artifacts/
 docs/.vitepress/cache/
 .expo/

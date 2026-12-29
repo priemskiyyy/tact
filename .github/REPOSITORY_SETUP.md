@@ -12,5 +12,4 @@ What the files in this repository cannot switch on. Somebody with the rights has
 ## Later
 
 - [ ] A rule for `main` that wants the jobs of `check.yml`. GitHub offers them once they have run.
-- [ ] Chime, Iris and Perk from npm in place of [vendor](../vendor/README.md), once they are there.
 - [ ] Topics: `react`, `react-native`, `expo`, `typescript`, `popup`, `in-app-review`, `paywall`.
