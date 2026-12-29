@@ -23,9 +23,7 @@ export const RecordCard = ({ name, record }: RecordCardProps) => {
   return (
     <View style={styles.card}>
       <Button label="Share the record" onPress={share} />
-      <Text aria-label="Record" style={styles.record}>
-        {lines.join("\n")}
-      </Text>
+      <Text style={styles.record}>{lines.join("\n")}</Text>
     </View>
   );
 };

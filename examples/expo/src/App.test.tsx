@@ -92,9 +92,12 @@ test("the back button of Android is no answer, and a button always opens", async
     fireEvent(screen.UNSAFE_getByType(Modal), "requestClose");
   });
   expect(screen.queryByLabelText(PREMIUM)).toBeNull();
-  expect(screen.getByLabelText("Record")).toHaveTextContent(
-    /"ask":"premium","by":"person".*"ask":"premium","answer":"later"/s,
-  );
+  // By its text, as a screen reader finds it.
+  expect(
+    screen.getByText(
+      /"ask":"premium","by":"person".*"ask":"premium","answer":"later"/s,
+    ),
+  ).toBeOnTheScreen();
 
   await press("Go premium");
   await press("Never");
