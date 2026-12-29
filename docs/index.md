@@ -7,8 +7,8 @@ description: "Decides which popup may interrupt somebody now, or none."
 
 **Decides which popup may interrupt somebody now, or none.** For React, React Native and anything else that draws. It draws nothing itself.
 
-::: warning Not seen on a real phone
-Everything here runs in Node, in Chrome, Firefox and WebKit, and on Android in an emulator. Nobody has seen it on a real phone or on iOS. [What was checked](./verification.md) says more.
+::: tip Seen on two real phones
+Everything here runs in Node, in Chrome, Firefox and WebKit, on Android in an emulator, and on a Samsung Galaxy A14 and an iPhone 12 Pro. Nobody has locked a real phone in the pause, or seen another iOS than 18.3. [What was checked](./verification.md) says more.
 :::
 
 ## Why it exists
