@@ -13,3 +13,7 @@ enableGlobalVirtualStore: false
 
 allowBuilds:
   esbuild: true
+
+# Known holes in what the examples and the tools bring along.
+overrides:
+  vitepress>vite: 6.4.6
